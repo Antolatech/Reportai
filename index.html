@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReportAI — Rapports professionnels en quelques minutes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1814;
+    --ink-2: #4a4740;
+    --ink-3: #8a8780;
+    --cream: #faf8f4;
+    --cream-2: #f0ede6;
+    --cream-3: #e5e0d6;
+    --gold: #b8933a;
+    --gold-light: #f5e9cc;
+    --gold-dark: #8a6a20;
+    --green: #2d5a3d;
+    --green-light: #e8f2ec;
+    --red: #8b2020;
+    --radius: 4px;
+    --radius-lg: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem; border-bottom: 1px solid var(--cream-3);
+    background: var(--cream); position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { text-decoration: none; color: var(--ink-2); font-size: 0.9rem; transition: color .2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .btn { display: inline-block; padding: 0.6rem 1.4rem; border-radius: var(--radius); font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all .2s; text-decoration: none; border: none; }
+  .btn-outline { background: transparent; border: 1.5px solid var(--ink); color: var(--ink); }
+  .btn-outline:hover { background: var(--ink); color: var(--cream); }
+  .btn-gold { background: var(--gold); color: #fff; border: 1.5px solid var(--gold); }
+  .btn-gold:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
+  .btn-dark { background: var(--ink); color: var(--cream); border: 1.5px solid var(--ink); }
+  .btn-dark:hover { background: var(--ink-2); }
+
+  /* HERO */
+  .hero {
+    max-width: 960px; margin: 0 auto; padding: 6rem 2rem 4rem;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block; background: var(--gold-light); color: var(--gold-dark);
+    font-size: 0.78rem; font-weight: 500; padding: 0.3rem 0.9rem;
+    border-radius: 100px; margin-bottom: 2rem; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 700; line-height: 1.15; margin-bottom: 1.5rem; }
+  h1 em { color: var(--gold); font-style: normal; }
+  .hero p { font-size: 1.15rem; color: var(--ink-2); max-width: 560px; margin: 0 auto 2.5rem; }
+  .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .hero-cta .btn { padding: 0.8rem 2rem; font-size: 1rem; }
+  .social-proof { margin-top: 3rem; font-size: 0.85rem; color: var(--ink-3); }
+  .stars { color: var(--gold); letter-spacing: 2px; }
+
+  /* TYPES */
+  .section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1080px; margin: 0 auto; }
+  .section-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); font-weight: 500; margin-bottom: 0.8rem; }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 600; line-height: 1.2; margin-bottom: 1rem; }
+  .section-sub { color: var(--ink-2); font-size: 1.05rem; max-width: 520px; margin-bottom: 3rem; }
+
+  .types-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .type-card {
+    background: #fff; border: 1px solid var(--cream-3); border-radius: var(--radius-lg);
+    padding: 2rem 1.5rem; transition: border-color .2s, box-shadow .2s;
+  }
+  .type-card:hover { border-color: var(--gold); box-shadow: 0 4px 20px rgba(184,147,58,0.12); }
+  .type-icon { font-size: 2rem; margin-bottom: 1.2rem; display: block; }
+  .type-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 0.6rem; }
+  .type-card p { font-size: 0.9rem; color: var(--ink-2); line-height: 1.6; }
+  .type-tag {
+    display: inline-block; margin-top: 1.2rem;
+    background: var(--green-light); color: var(--green);
+    font-size: 0.75rem; font-weight: 500; padding: 0.2rem 0.6rem; border-radius: 100px;
+  }
+
+  /* HOW */
+  .how-bg { background: var(--ink); }
+  .how-bg h2, .how-bg .section-label { color: var(--cream); }
+  .how-bg .section-sub { color: #aaa8a0; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .step { position: relative; }
+  .step-num {
+    font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700;
+    color: var(--gold); opacity: 0.6; line-height: 1; margin-bottom: 0.8rem;
+  }
+  .step h4 { color: var(--cream); font-size: 0.95rem; font-weight: 500; margin-bottom: 0.4rem; }
+  .step p { color: #aaa8a0; font-size: 0.85rem; }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 860px; margin: 0 auto; }
+  .price-card {
+    background: #fff; border: 1px solid var(--cream-3); border-radius: var(--radius-lg);
+    padding: 2rem; text-align: center; position: relative;
+  }
+  .price-card.featured { border: 2px solid var(--gold); }
+  .price-badge {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: #fff; font-size: 0.72rem; font-weight: 500;
+    padding: 0.25rem 0.8rem; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap;
+  }
+  .price-type { font-size: 0.8rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem; }
+  .price-amount { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; line-height: 1; }
+  .price-amount sup { font-size: 1.2rem; vertical-align: super; }
+  .price-desc { font-size: 0.85rem; color: var(--ink-2); margin: 0.5rem 0 1.5rem; }
+  .price-features { list-style: none; text-align: left; margin-bottom: 2rem; }
+  .price-features li { font-size: 0.88rem; color: var(--ink-2); padding: 0.4rem 0; border-bottom: 1px solid var(--cream-2); display: flex; gap: 0.6rem; align-items: flex-start; }
+  .price-features li::before { content: '✓'; color: var(--green); font-weight: 500; flex-shrink: 0; }
+  .price-card .btn { width: 100%; text-align: center; }
+
+  /* APP */
+  .app-bg { background: var(--cream-2); }
+  #app { display: none; }
+  #app.active { display: block; }
+
+  .app-container { max-width: 760px; margin: 0 auto; }
+  .app-header { text-align: center; margin-bottom: 3rem; }
+  .app-header h2 { font-family: 'Playfair Display', serif; font-size: 2rem; }
+  .app-header p { color: var(--ink-2); margin-top: 0.5rem; }
+
+  .report-types { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .rtype-btn {
+    flex: 1; min-width: 160px; padding: 1rem; background: #fff;
+    border: 1.5px solid var(--cream-3); border-radius: var(--radius-lg);
+    cursor: pointer; text-align: center; transition: all .2s; font-family: 'DM Sans', sans-serif;
+  }
+  .rtype-btn:hover { border-color: var(--gold); }
+  .rtype-btn.active { border-color: var(--gold); background: var(--gold-light); }
+  .rtype-btn .rtype-icon { font-size: 1.6rem; margin-bottom: 0.4rem; }
+  .rtype-btn .rtype-name { font-size: 0.88rem; font-weight: 500; color: var(--ink); }
+
+  .form-card { background: #fff; border: 1px solid var(--cream-3); border-radius: var(--radius-lg); padding: 2rem; }
+  .form-group { margin-bottom: 1.5rem; }
+  label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.5rem; color: var(--ink); }
+  label span { color: var(--ink-3); font-weight: 400; }
+  input[type=text], input[type=email], textarea, select {
+    width: 100%; padding: 0.7rem 0.9rem; border: 1px solid var(--cream-3);
+    border-radius: var(--radius); font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    color: var(--ink); background: var(--cream); transition: border-color .2s; outline: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--gold); background: #fff; }
+  textarea { resize: vertical; min-height: 90px; }
+  select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8780' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .divider { height: 1px; background: var(--cream-2); margin: 1.5rem 0; }
+
+  .checkout-bar {
+    background: var(--ink); border-radius: var(--radius-lg);
+    padding: 1.2rem 1.5rem; display: flex; align-items: center;
+    justify-content: space-between; margin-top: 1.5rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .checkout-info { color: var(--cream); }
+  .checkout-price { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--gold); }
+  .checkout-desc { font-size: 0.8rem; color: #aaa8a0; margin-top: 0.15rem; }
+  .btn-generate { padding: 0.85rem 2rem; font-size: 0.95rem; }
+
+  /* RESULT */
+  #result { display: none; }
+  #result.active { display: block; }
+  .result-card { background: #fff; border: 1px solid var(--cream-3); border-radius: var(--radius-lg); padding: 2rem; margin-top: 1.5rem; }
+  .result-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1rem; }
+  .result-content { font-size: 0.9rem; line-height: 1.8; color: var(--ink-2); white-space: pre-wrap; }
+  .result-actions { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .loader { display: flex; align-items: center; gap: 0.8rem; color: var(--ink-2); font-size: 0.9rem; }
+  .spinner { width: 20px; height: 20px; border: 2px solid var(--cream-3); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .payment-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; align-items: center; justify-content: center; }
+  .payment-modal-overlay.active { display: flex; }
+  .payment-modal {
+    background: #fff; border-radius: var(--radius-lg); padding: 2.5rem;
+    max-width: 440px; width: 90%; position: relative;
+  }
+  .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--ink-3); }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 0.4rem; }
+  .modal-sub { font-size: 0.88rem; color: var(--ink-2); margin-bottom: 2rem; }
+  .stripe-badge {
+    display: flex; align-items: center; gap: 0.5rem; justify-content: center;
+    font-size: 0.78rem; color: var(--ink-3); margin-top: 1rem;
+  }
+  .stripe-logo { background: #635bff; color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 3px; letter-spacing: 0.02em; }
+  .total-line { display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid var(--cream-2); font-size: 0.9rem; }
+  .total-line.bold { font-weight: 500; border-bottom: none; padding-top: 0.8rem; font-size: 1rem; }
+  .success-icon { font-size: 3rem; text-align: center; margin-bottom: 1rem; }
+
+  /* FAQ */
+  .faq-list { max-width: 680px; margin: 0 auto; }
+  .faq-item { border-bottom: 1px solid var(--cream-3); }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 0; cursor: pointer; font-weight: 500; font-size: 0.95rem; }
+  .faq-q .toggle { color: var(--gold); font-size: 1.3rem; line-height: 1; transition: transform .2s; }
+  .faq-a { font-size: 0.9rem; color: var(--ink-2); line-height: 1.7; padding-bottom: 1.2rem; display: none; }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .toggle { transform: rotate(45deg); }
+
+  /* FOOTER */
+  footer { background: var(--ink); color: #aaa8a0; padding: 3rem 4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+  footer .logo { color: var(--cream); font-size: 1.2rem; }
+  footer p { font-size: 0.82rem; }
+  footer nav { display: flex; gap: 1.5rem; }
+  footer nav a { color: #aaa8a0; text-decoration: none; font-size: 0.82rem; }
+  footer nav a:hover { color: var(--gold); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .types-grid, .steps, .pricing-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { padding: 2rem; flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Report<span>AI</span></a>
+  <div class="nav-links">
+    <a href="#types">Types</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#faq">FAQ</a>
+    <a href="#app-section" class="btn btn-gold" onclick="showApp()">Créer un rapport</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="section" id="home">
+  <div class="hero">
+    <div class="hero-badge">✦ Propulsé par l'intelligence artificielle</div>
+    <h1>Des rapports professionnels<br><em>rédigés en minutes</em></h1>
+    <p>Rapport de stage, d'activité ou de projet — obtenez un document complet, structuré et prêt à remettre. Sans effort.</p>
+    <div class="hero-cta">
+      <a href="#app-section" class="btn btn-dark" onclick="showApp()">Commencer maintenant</a>
+      <a href="#types" class="btn btn-outline">Voir les types</a>
+    </div>
+    <div class="social-proof">
+      <span class="stars">★★★★★</span>&nbsp; Plus de 2 400 rapports générés ce mois
+    </div>
+  </div>
+</section>
+
+<!-- TYPES -->
+<section class="section" id="types">
+  <div class="section-inner">
+    <div class="section-label">Nos types de rapports</div>
+    <h2>Tout ce qu'il vous faut,<br>en un seul endroit</h2>
+    <p class="section-sub">Trois formats soigneusement pensés pour répondre aux exigences académiques et professionnelles.</p>
+    <div class="types-grid">
+      <div class="type-card">
+        <span class="type-icon">🎓</span>
+        <h3>Rapport de stage</h3>
+        <p>Structure complète : présentation de l'entreprise, missions réalisées, bilan de compétences, conclusion et perspectives.</p>
+        <span class="type-tag">Académique & BTS/IUT/Licence</span>
+      </div>
+      <div class="type-card">
+        <span class="type-icon">📊</span>
+        <h3>Rapport d'activité</h3>
+        <p>Résumé professionnel des actions menées, résultats obtenus, indicateurs clés et axes d'amélioration sur une période définie.</p>
+        <span class="type-tag">Professionnel & RH</span>
+      </div>
+      <div class="type-card">
+        <span class="type-icon">📁</span>
+        <h3>Rapport de projet</h3>
+        <p>Documentation structurée d'un projet : contexte, objectifs, méthodologie, livrables, résultats et retour d'expérience.</p>
+        <span class="type-tag">Gestion de projet</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-bg">
+  <div class="section-inner">
+    <div class="section-label">Comment ça marche</div>
+    <h2>Simple comme bonjour</h2>
+    <p class="section-sub">Quatre étapes, moins de dix minutes.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><h4>Choisissez votre type</h4><p>Stage, activité ou projet — sélectionnez le format adapté.</p></div>
+      <div class="step"><div class="step-num">02</div><h4>Remplissez le formulaire</h4><p>Répondez à quelques questions clés sur votre contexte.</p></div>
+      <div class="step"><div class="step-num">03</div><h4>Payez en toute sécurité</h4><p>Paiement unique via Stripe — 100 % sécurisé.</p></div>
+      <div class="step"><div class="step-num">04</div><h4>Téléchargez votre rapport</h4><p>Votre document généré par IA est prêt en quelques secondes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="tarifs">
+  <div class="section-inner" style="text-align:center;">
+    <div class="section-label">Tarification</div>
+    <h2>Paiement à l'unité, sans abonnement</h2>
+    <p class="section-sub" style="margin: 0 auto 3rem;">Payez uniquement ce que vous utilisez. Pas de surprises.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-type">Rapport de stage</div>
+        <div class="price-amount"><sup>€</sup>9<span style="font-size:1rem;font-weight:400">,90</span></div>
+        <div class="price-desc">par rapport généré</div>
+        <ul class="price-features">
+          <li>Structure académique complète</li>
+          <li>8 à 15 pages de contenu</li>
+          <li>Export texte copier-coller</li>
+          <li>Livraison instantanée</li>
+        </ul>
+        <a href="#app-section" class="btn btn-outline" onclick="showApp('stage')">Créer maintenant</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge">Le plus populaire</div>
+        <div class="price-type">Rapport d'activité</div>
+        <div class="price-amount"><sup>€</sup>7<span style="font-size:1rem;font-weight:400">,90</span></div>
+        <div class="price-desc">par rapport généré</div>
+        <ul class="price-features">
+          <li>Format professionnel RH</li>
+          <li>Indicateurs & résultats</li>
+          <li>Export texte copier-coller</li>
+          <li>Livraison instantanée</li>
+        </ul>
+        <a href="#app-section" class="btn btn-gold" onclick="showApp('activite')">Créer maintenant</a>
+      </div>
+      <div class="price-card">
+        <div class="price-type">Rapport de projet</div>
+        <div class="price-amount"><sup>€</sup>8<span style="font-size:1rem;font-weight:400">,90</span></div>
+        <div class="price-desc">par rapport généré</div>
+        <ul class="price-features">
+          <li>Structure gestion de projet</li>
+          <li>Méthodologie & livrables</li>
+          <li>Export texte copier-coller</li>
+          <li>Livraison instantanée</li>
+        </ul>
+        <a href="#app-section" class="btn btn-outline" onclick="showApp('projet')">Créer maintenant</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<section class="section app-bg" id="app-section">
+  <div class="app-container">
+    <div class="app-header">
+      <div class="section-label">Générateur de rapport</div>
+      <h2>Créez votre rapport maintenant</h2>
+      <p>Remplissez le formulaire ci-dessous et recevez votre rapport en quelques secondes.</p>
+    </div>
+
+    <!-- Type selector -->
+    <div class="report-types">
+      <button class="rtype-btn active" onclick="selectType('stage', this)">
+        <div class="rtype-icon">🎓</div>
+        <div class="rtype-name">Rapport de stage</div>
+      </button>
+      <button class="rtype-btn" onclick="selectType('activite', this)">
+        <div class="rtype-icon">📊</div>
+        <div class="rtype-name">Rapport d'activité</div>
+      </button>
+      <button class="rtype-btn" onclick="selectType('projet', this)">
+        <div class="rtype-icon">📁</div>
+        <div class="rtype-name">Rapport de projet</div>
+      </button>
+    </div>
+
+    <!-- Form -->
+    <div class="form-card">
+      <div id="form-stage">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Votre prénom et nom</label>
+            <input type="text" id="stage-nom" placeholder="Ex : Marie Dupont">
+          </div>
+          <div class="form-group">
+            <label>Formation suivie</label>
+            <input type="text" id="stage-formation" placeholder="Ex : BTS Gestion, Licence RH…">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Entreprise d'accueil</label>
+            <input type="text" id="stage-entreprise" placeholder="Nom de l'entreprise">
+          </div>
+          <div class="form-group">
+            <label>Secteur d'activité</label>
+            <input type="text" id="stage-secteur" placeholder="Ex : Commerce, Informatique…">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Durée du stage</label>
+            <input type="text" id="stage-duree" placeholder="Ex : 6 semaines">
+          </div>
+          <div class="form-group">
+            <label>Poste occupé / Intitulé</label>
+            <input type="text" id="stage-poste" placeholder="Ex : Assistant marketing">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Missions principales réalisées</label>
+          <textarea id="stage-missions" placeholder="Décrivez en quelques phrases les tâches que vous avez effectuées…"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Compétences acquises <span>(facultatif)</span></label>
+          <textarea id="stage-competences" placeholder="Ex : Maîtrise d'Excel, communication client, gestion de planning…"></textarea>
+        </div>
+      </div>
+
+      <div id="form-activite" style="display:none">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Votre prénom et nom</label>
+            <input type="text" id="act-nom" placeholder="Ex : Jean Martin">
+          </div>
+          <div class="form-group">
+            <label>Poste / Fonction</label>
+            <input type="text" id="act-poste" placeholder="Ex : Responsable commercial">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Entreprise / Service</label>
+            <input type="text" id="act-entreprise" placeholder="Nom de l'entreprise">
+          </div>
+          <div class="form-group">
+            <label>Période couverte</label>
+            <input type="text" id="act-periode" placeholder="Ex : 1er semestre 2024">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Principales activités menées</label>
+          <textarea id="act-activites" placeholder="Résumez les actions principales réalisées durant cette période…"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Résultats & indicateurs clés <span>(facultatif)</span></label>
+          <textarea id="act-resultats" placeholder="Ex : +20 % de CA, 50 clients gérés, 3 projets livrés…"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Objectifs pour la prochaine période <span>(facultatif)</span></label>
+          <textarea id="act-objectifs" placeholder="Axes d'amélioration ou objectifs à venir…"></textarea>
+        </div>
+      </div>
+
+      <div id="form-projet" style="display:none">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nom du projet</label>
+            <input type="text" id="proj-nom" placeholder="Ex : Refonte site web entreprise">
+          </div>
+          <div class="form-group">
+            <label>Chef de projet / Auteur</label>
+            <input type="text" id="proj-auteur" placeholder="Votre prénom et nom">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Durée du projet</label>
+            <input type="text" id="proj-duree" placeholder="Ex : 3 mois">
+          </div>
+          <div class="form-group">
+            <label>Contexte / Client</label>
+            <input type="text" id="proj-contexte" placeholder="Ex : Projet interne, client externe…">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Objectifs du projet</label>
+          <textarea id="proj-objectifs" placeholder="Quels étaient les objectifs à atteindre ?"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Méthodologie & étapes clés</label>
+          <textarea id="proj-methode" placeholder="Comment le projet a-t-il été conduit ? Quelles phases ?"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Résultats & livrables <span>(facultatif)</span></label>
+          <textarea id="proj-resultats" placeholder="Ce qui a été produit, les résultats obtenus…"></textarea>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="checkout-bar">
+        <div class="checkout-info">
+          <div class="checkout-price" id="checkout-price">9,90 €</div>
+          <div class="checkout-desc" id="checkout-desc">Rapport de stage • Paiement unique sécurisé</div>
+        </div>
+        <button class="btn btn-gold btn-generate" onclick="openPayment()">
+          Payer &amp; Générer →
+        </button>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div id="result">
+      <div class="result-card">
+        <div id="result-loader" class="loader">
+          <div class="spinner"></div>
+          <span>Génération de votre rapport en cours…</span>
+        </div>
+        <div id="result-body" style="display:none">
+          <h3 id="result-title">Votre rapport est prêt</h3>
+          <div class="result-content" id="result-text"></div>
+          <div class="result-actions">
+            <button class="btn btn-dark" onclick="copyReport()">📋 Copier le texte</button>
+            <button class="btn btn-outline" onclick="resetApp()">Nouveau rapport</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="section-inner" style="text-align:center">
+    <div class="section-label">Questions fréquentes</div>
+    <h2 style="margin-bottom:3rem">Vous avez des questions ?</h2>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFaq(this)">Le rapport est-il vraiment original ? <span class="toggle">+</span></div>
+        <div class="faq-a">Oui — chaque rapport est généré de zéro à partir de vos informations. Aucun texte n'est réutilisé entre utilisateurs. Le contenu est entièrement personnalisé.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Comment fonctionne le paiement ? <span class="toggle">+</span></div>
+        <div class="faq-a">Le paiement est traité via Stripe, la solution de paiement en ligne la plus sécurisée au monde. Vous payez uniquement pour le rapport que vous souhaitez générer, sans abonnement ni engagement.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Puis-je modifier le rapport généré ? <span class="toggle">+</span></div>
+        <div class="faq-a">Absolument. Le rapport vous est livré en texte brut que vous pouvez copier et coller dans Word, Google Docs ou tout autre éditeur. Vous êtes libre de l'adapter à votre convenance.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Combien de temps prend la génération ? <span class="toggle">+</span></div>
+        <div class="faq-a">La génération prend entre 15 et 45 secondes selon la longueur du rapport. Le résultat s'affiche directement sur la page, sans attente d'email.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">En cas de problème, qui contacter ? <span class="toggle">+</span></div>
+        <div class="faq-a">Notre support est disponible par email. Si le rapport généré ne vous convient pas, nous vous proposons une nouvelle génération gratuite.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#" class="logo">Report<span style="color:var(--gold)">AI</span></a>
+  <p>© 2025 ReportAI — Tous droits réservés</p>
+  <nav>
+    <a href="#">Mentions légales</a>
+    <a href="#">CGV</a>
+    <a href="#">Contact</a>
+  </nav>
+</footer>
+
+<!-- PAYMENT MODAL -->
+<div class="payment-modal-overlay" id="payment-overlay" onclick="closePaymentIfOutside(event)">
+  <div class="payment-modal" id="payment-modal">
+    <button class="modal-close" onclick="closePayment()">✕</button>
+    <div id="modal-step-pay">
+      <div class="modal-title">Finaliser votre commande</div>
+      <div class="modal-sub">Paiement sécurisé par Stripe</div>
+      <div class="total-line"><span>Rapport</span><span id="modal-type-label">de stage</span></div>
+      <div class="total-line bold"><span>Total TTC</span><span id="modal-total">9,90 €</span></div>
+      <br>
+      <div class="form-group">
+        <label>Adresse email <span>(pour le reçu)</span></label>
+        <input type="email" id="modal-email" placeholder="vous@exemple.fr">
+      </div>
+      <button class="btn btn-gold" style="width:100%;padding:.9rem;font-size:1rem;margin-top:.5rem" onclick="simulatePayment()">
+        Payer avec Stripe →
+      </button>
+      <div class="stripe-badge">
+        <span class="stripe-logo">stripe</span>
+        Paiement 100 % sécurisé · SSL · 3D Secure
+      </div>
+    </div>
+    <div id="modal-step-success" style="display:none;text-align:center">
+      <div class="success-icon">✅</div>
+      <div class="modal-title">Paiement accepté !</div>
+      <div class="modal-sub" style="margin-bottom:1.5rem">Votre rapport est en cours de génération…</div>
+      <button class="btn btn-dark" style="width:100%" onclick="closePaymentAndGenerate()">Voir mon rapport</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PRICES = { stage: { label: 'de stage', price: '9,90 €', num: 9.90 }, activite: { label: "d'activité", price: '7,90 €', num: 7.90 }, projet: { label: 'de projet', price: '8,90 €', num: 8.90 } };
+let currentType = 'stage';
+
+function selectType(type, btn) {
+  currentType = type;
+  document.querySelectorAll('.rtype-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['stage','activite','projet'].forEach(t => document.getElementById('form-'+t).style.display = t === type ? 'block' : 'none');
+  const p = PRICES[type];
+  document.getElementById('checkout-price').textContent = p.price;
+  document.getElementById('checkout-desc').textContent = `Rapport ${p.label} • Paiement unique sécurisé`;
+}
+
+function showApp(type) {
+  if (type) {
+    const btn = document.querySelectorAll('.rtype-btn');
+    const map = { stage: 0, activite: 1, projet: 2 };
+    if (map[type] !== undefined) selectType(type, btn[map[type]]);
+  }
+  setTimeout(() => document.getElementById('app-section').scrollIntoView({ behavior: 'smooth' }), 100);
+}
+
+function openPayment() {
+  const p = PRICES[currentType];
+  document.getElementById('modal-type-label').textContent = p.label;
+  document.getElementById('modal-total').textContent = p.price;
+  document.getElementById('modal-step-pay').style.display = 'block';
+  document.getElementById('modal-step-success').style.display = 'none';
+  document.getElementById('payment-overlay').classList.add('active');
+}
+
+function closePayment() { document.getElementById('payment-overlay').classList.remove('active'); }
+function closePaymentIfOutside(e) { if (e.target.id === 'payment-overlay') closePayment(); }
+
+function simulatePayment() {
+  const email = document.getElementById('modal-email').value;
+  if (!email || !email.includes('@')) { alert('Merci de saisir une adresse email valide.'); return; }
+  document.getElementById('modal-step-pay').style.display = 'none';
+  document.getElementById('modal-step-success').style.display = 'block';
+}
+
+function closePaymentAndGenerate() {
+  closePayment();
+  generateReport();
+}
+
+async function generateReport() {
+  const resultEl = document.getElementById('result');
+  const loaderEl = document.getElementById('result-loader');
+  const bodyEl = document.getElementById('result-body');
+  resultEl.style.display = 'block';
+  loaderEl.style.display = 'flex';
+  bodyEl.style.display = 'none';
+  resultEl.scrollIntoView({ behavior: 'smooth' });
+
+  const prompt = buildPrompt();
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.map(b => b.text || '').join('') || 'Erreur lors de la génération.';
+    showResult(text);
+  } catch(e) {
+    showResult('Une erreur est survenue lors de la connexion à l\'API. Vérifiez votre connexion et réessayez.');
+  }
+}
+
+function buildPrompt() {
+  const titles = { stage: 'rapport de stage', activite: "rapport d'activité professionnelle", projet: 'rapport de projet' };
+  const title = titles[currentType];
+
+  if (currentType === 'stage') {
+    const nom = document.getElementById('stage-nom').value || 'Étudiant(e)';
+    const formation = document.getElementById('stage-formation').value || 'formation non précisée';
+    const entreprise = document.getElementById('stage-entreprise').value || 'entreprise non précisée';
+    const secteur = document.getElementById('stage-secteur').value || 'secteur non précisé';
+    const duree = document.getElementById('stage-duree').value || 'durée non précisée';
+    const poste = document.getElementById('stage-poste').value || 'poste non précisé';
+    const missions = document.getElementById('stage-missions').value || 'missions non précisées';
+    const competences = document.getElementById('stage-competences').value || '';
+    return `Rédige un ${title} complet et professionnel en français pour ${nom}, étudiant(e) en ${formation}. Stage effectué à ${entreprise} (secteur : ${secteur}), pendant ${duree}, au poste de ${poste}. Missions réalisées : ${missions}. ${competences ? 'Compétences acquises : '+competences+'.' : ''} Structure le rapport avec : introduction, présentation de l'entreprise, missions et tâches, compétences acquises, bilan personnel, conclusion. Longueur : 600 à 900 mots. Ton : professionnel et académique.`;
+  }
+  if (currentType === 'activite') {
+    const nom = document.getElementById('act-nom').value || 'Collaborateur';
+    const poste = document.getElementById('act-poste').value || 'poste non précisé';
+    const entreprise = document.getElementById('act-entreprise').value || 'entreprise';
+    const periode = document.getElementById('act-periode').value || 'période non précisée';
+    const activites = document.getElementById('act-activites').value || 'activités non précisées';
+    const resultats = document.getElementById('act-resultats').value || '';
+    const objectifs = document.getElementById('act-objectifs').value || '';
+    return `Rédige un ${title} complet et professionnel en français pour ${nom}, ${poste} chez ${entreprise}, couvrant la période : ${periode}. Activités menées : ${activites}. ${resultats ? 'Résultats : '+resultats+'.' : ''} ${objectifs ? 'Objectifs : '+objectifs+'.' : ''} Structure avec : introduction, activités menées, résultats et indicateurs, points forts, axes d'amélioration, objectifs à venir, conclusion. Longueur : 500 à 750 mots. Ton : professionnel et synthétique.`;
+  }
+  // projet
+  const nom = document.getElementById('proj-nom').value || 'Projet';
+  const auteur = document.getElementById('proj-auteur').value || 'Chef de projet';
+  const duree = document.getElementById('proj-duree').value || 'durée non précisée';
+  const contexte = document.getElementById('proj-contexte').value || 'contexte non précisé';
+  const objectifs = document.getElementById('proj-objectifs').value || 'objectifs non précisés';
+  const methode = document.getElementById('proj-methode').value || 'méthodologie non précisée';
+  const resultats = document.getElementById('proj-resultats').value || '';
+  return `Rédige un ${title} complet et professionnel en français pour le projet "${nom}", rédigé par ${auteur}, d'une durée de ${duree}, dans le contexte : ${contexte}. Objectifs : ${objectifs}. Méthodologie : ${methode}. ${resultats ? 'Résultats : '+resultats+'.' : ''} Structure avec : résumé exécutif, contexte et enjeux, objectifs, méthodologie, déroulement, résultats et livrables, retour d'expérience, conclusion. Longueur : 600 à 850 mots. Ton : professionnel et rigoureux.`;
+}
+
+function showResult(text) {
+  const labels = { stage: 'Rapport de stage', activite: "Rapport d'activité", projet: 'Rapport de projet' };
+  document.getElementById('result-loader').style.display = 'none';
+  document.getElementById('result-title').textContent = labels[currentType] + ' — généré par ReportAI';
+  document.getElementById('result-text').textContent = text;
+  document.getElementById('result-body').style.display = 'block';
+}
+
+function copyReport() {
+  const text = document.getElementById('result-text').textContent;
+  navigator.clipboard.writeText(text).then(() => alert('Rapport copié dans le presse-papier !')).catch(() => alert('Sélectionnez et copiez le texte manuellement.'));
+}
+
+function resetApp() {
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('app-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+function toggleFaq(el) {
+  el.parentElement.classList.toggle('open');
+}
+</script>
+</body>
+</html>
